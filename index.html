@@ -269,7 +269,9 @@ a{color:var(--navy)}
 .team .titel strong{color:var(--oranje)}
 .team .lead{color:rgba(255,255,255,.82)}
 .team .pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--wit)}
-.team-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.team-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:16px;align-items:stretch}
+.team-grid .lijst.breed{grid-row:1 / span 2}
+.team-grid .lijst:not(.breed){min-height:180px}
 .lijst{position:relative;border-radius:22px;overflow:hidden;background:var(--navy-2)}
 .lijst img{position:absolute;left:0;top:-7%;width:100%;height:114%;max-width:none;object-fit:cover;will-change:transform}
 .lijst.breed{aspect-ratio:3/2}
@@ -385,6 +387,9 @@ a{color:var(--navy)}
 /* responsief */
 @media (max-width:1024px){
   .hero .binnen,.los,.reken,.team-grid,.aan-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .team-grid .lijst.breed{grid-row:auto;grid-column:1 / -1}
+  .team-grid .lijst:not(.breed){aspect-ratio:1/1}
   .pakketten{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cta-band{grid-template-columns:1fr}
   .opl-grid,.rev-grid{grid-template-columns:1fr}
@@ -492,6 +497,10 @@ html,body{overflow-x:clip}
   .pakketten>*,.opl-grid>*,.stappen>*,.rev-grid>*{flex:0 0 84%;scroll-snap-align:start;min-width:0;margin:0}
   .los>*{flex:0 0 90%;scroll-snap-align:start;min-width:0;margin:0}
   .pk-dots{display:flex}
+  .pakketten .onthul,.los .onthul,.opl-grid .onthul,.stappen .onthul,.rev-grid .onthul,.team-grid .onthul{opacity:1!important;transform:none!important;transition:none!important}
+  .pakket,.pakket:hover,.pakket.actief{transform:none!important;transition:none}
+  .team-grid{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+  .team-grid .lijst.breed{aspect-ratio:4/3}
   .opl{display:flex;flex-direction:column;gap:14px;padding:14px 14px 16px}
   .opl .foto{flex:none;aspect-ratio:16/10;border-radius:14px}
   .opl .foto img{object-position:50% 55%}
@@ -500,12 +509,8 @@ html,body{overflow-x:clip}
   .opl .opl-cta{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .opl .opl-cta a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;line-height:1.2}
   .opl td{padding:7px 0;font-size:13.5px}
-}
-@media (max-width:360px){
-  .opl .opl-cta{grid-template-columns:1fr}
   .team-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-16px;margin-right:-16px;padding:4px 16px 14px;scroll-padding-inline:16px;scrollbar-width:none}
   .team-grid::-webkit-scrollbar{display:none}
-  .team-grid .auto-duo{display:contents}
   .team-grid .lijst{flex:0 0 84%;scroll-snap-align:start;aspect-ratio:4/3}
   .team-grid .lijst img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;transform:none!important}
   .tabel table{font-size:14px}
@@ -513,6 +518,7 @@ html,body{overflow-x:clip}
   .tabel td:first-child{overflow-wrap:break-word;hyphens:manual}
   .tabel td:last-child{padding-left:8px}
 }
+@media (max-width:360px){.opl .opl-cta{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -566,7 +572,7 @@ html,body{overflow-x:clip}
           <span class="regel"><span class="sterren" aria-hidden="true">★★★★★</span> gemiddeld een <b>4,9</b> van 5</span>
         </span>
       </a>
-      <p class="bewijs-cbr"><span class="vink" aria-hidden="true">✓</span><span>Motor AVB: <b>39 van de 39</b> in één keer geslaagd (gemiddeld op die examenlocaties 88–90%) · <a href="https://www.cbr.nl/nl/service/nl/rijscholen/way-2-freedom" target="_blank" rel="noopener">CBR</a></span></p>
+      <p class="bewijs-cbr"><span class="vink" aria-hidden="true">✓</span><span>Motor AVB: <b>39 van de 39</b> in één keer geslaagd · <a href="https://www.cbr.nl/nl/service/nl/rijscholen/way-2-freedom" target="_blank" rel="noopener">CBR</a></span></p>
     </div>
   </div>
 </section>
@@ -576,7 +582,7 @@ html,body{overflow-x:clip}
 <div data-pagina="start" class="balk" aria-label="Kerncijfers">
   <ul>
     <li><span class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><div><b><span class="tel" data-tot="4.9" data-dec="1">4,9</span> <span class="geel" aria-hidden="true">★★★★★</span></b><a href="https://www.google.com/maps/place/Way2Freedom/@52.090419,5.009017,17z/data=!4m6!3m5!1s0x47c6710a4d3e082f:0xb19132506f1bf3ec!8m2!3d52.090419!4d5.009017!16s%2Fg%2F11vpp8_8yc" target="_blank" rel="noopener">op Google</a></div></li>
-    <li><span class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.6 12l-1.6 1.6 6.2 6.2L21 8l-1.6-1.6z"/></svg></span><div><b><span class="tel" data-tot="100">100</span><span class="oranje">%</span></b>motor AVB geslaagd bij 1e examen (<span class="tel" data-tot="39">39</span> examens; gemiddeld op die locaties 88–90%) · <a href="https://www.cbr.nl/nl/service/nl/rijscholen/way-2-freedom" target="_blank" rel="noopener">CBR</a></div></li>
+    <li><span class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.2 16.6 4.6 12l-1.6 1.6 6.2 6.2L21 8l-1.6-1.6z"/></svg></span><div><b><span class="tel" data-tot="100">100</span><span class="oranje">%</span></b>motor AVB geslaagd bij 1e examen (<span class="tel" data-tot="39">39</span> examens) · <a href="https://www.cbr.nl/nl/service/nl/rijscholen/way-2-freedom" target="_blank" rel="noopener">CBR</a></div></li>
     <li><span class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.5 2.1-.8 1.3L11 13V6.5h2z"/></svg></span><div><b><span class="oranje">Sinds</span> <span class="tel" data-tot="2003" data-van="1985" data-los="1">2003</span></b>als Snelway Rijopleidingen in de regio Utrecht</div></li>
     <li><span class="bic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 0 1 7.7 6H4.3A8 8 0 0 1 12 4zm-8 8.2 5.3 1.2L11 20a8 8 0 0 1-7-7.8zm9 7.8 1.7-6.6 5.3-1.2a8 8 0 0 1-7 7.8zm-1-5a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg></span><div><b><span class="tel" data-tot="4">4</span> <span class="oranje">opleidingen</span></b>auto · motor · taxi · aanhanger</div></li>
   </ul>
@@ -784,10 +790,8 @@ html,body{overflow-x:clip}
     </div>
     <div class="team-grid">
       <div class="lijst breed onthul"><img data-diepte="0.06" src="https://way2freedom.nl/wp-content/uploads/2026/08/Onsteam-768x512-webp.jpg" width="768" height="512" alt="Het team van Way2Freedom bij de lesmotoren" loading="lazy"></div>
-      <div class="auto-duo">
-        <div class="lijst onthul"><img data-diepte="0.06" src="https://way2freedom.nl/wp-content/uploads/2026/09/Auto2-800x800.webp" width="800" height="800" alt="Lesauto van Way2Freedom met L-bord op de rijbaan" loading="lazy"></div>
-        <div class="lijst onthul"><img data-diepte="0.06" src="https://way2freedom.nl/wp-content/uploads/2026/09/motor2-800x800.webp" width="800" height="800" alt="Leerling op een lesmotor tussen pionnen" loading="lazy"></div>
-      </div>
+      <div class="lijst onthul"><img data-diepte="0.06" src="https://way2freedom.nl/wp-content/uploads/2026/09/Auto2-800x800.webp" width="800" height="800" alt="Lesauto van Way2Freedom met L-bord op de rijbaan" loading="lazy"></div>
+      <div class="lijst onthul"><img data-diepte="0.06" src="https://way2freedom.nl/wp-content/uploads/2026/09/motor2-800x800.webp" width="800" height="800" alt="Leerling op een lesmotor tussen pionnen" loading="lazy"></div>
     </div>
     <p class="onder onthul">Het team van Way2Freedom. Wil je weten wie jouw instructeur wordt? Vraag het bij je proefles.</p>
   </div>
@@ -822,7 +826,7 @@ html,body{overflow-x:clip}
     </div>
     <div class="cbr-kaart onthul">
       <b>100%</b>
-      <div><strong>Motor AVB: geslaagd bij het eerste examen</strong><span>39 eerste examens · gemiddeld op examenlocatie Amsterdam 90%, Rotterdam 88%</span></div>
+      <div><strong>Motor AVB: geslaagd bij het eerste examen</strong><span>39 van de 39 leerlingen in één keer geslaagd</span></div>
       <a href="https://www.cbr.nl/nl/service/nl/rijscholen/way-2-freedom" target="_blank" rel="noopener">Bekijk bij het CBR →</a>
     </div>
     <div class="alle-reviews onthul"><a class="knop rand" href="https://www.google.com/maps/place/Way2Freedom/@52.090419,5.009017,17z/data=!4m6!3m5!1s0x47c6710a4d3e082f:0xb19132506f1bf3ec!8m2!3d52.090419!4d5.009017!16s%2Fg%2F11vpp8_8yc" target="_blank" rel="noopener"><span style="color:var(--geel)" aria-hidden="true">★★★★★</span> Lees de reviews op Google</a></div>
@@ -968,7 +972,7 @@ html,body{overflow-x:clip}
     });
     bezig = false;
   }
-  if (!rustig){
+  if (!rustig && !window.matchMedia('(max-width: 640px)').matches){
     window.addEventListener('scroll', function(){ if(!bezig){ bezig = true; requestAnimationFrame(parallax); } }, {passive:true});
     window.addEventListener('resize', parallax); parallax();
   }
@@ -1022,7 +1026,7 @@ html,body{overflow-x:clip}
   }
 
   /* Prijskaarten: donkerblauw bij hover; op touchscreens de kaart midden in beeld */
-  if (window.matchMedia('(hover: none), (max-width: 1024px)').matches && 'IntersectionObserver' in window){
+  if (window.matchMedia('(hover: none), (max-width: 1024px)').matches && !window.matchMedia('(max-width: 640px)').matches && 'IntersectionObserver' in window){
     var kio = new IntersectionObserver(function(es){
       es.forEach(function(e){ e.target.classList.toggle('actief', e.isIntersecting); });
     }, {rootMargin:'-42% 0px -42% 0px'});
@@ -1109,7 +1113,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList
 })();
 </script>
 <script>
-(function(){document.querySelectorAll('.pakketten,.los,.opl-grid,.stappen,.rev-grid,.team-grid').forEach(function(t){var k=[].slice.call(t.matches('.team-grid')?t.querySelectorAll('.lijst'):t.children),d=document.createElement('div');d.className='pk-dots';
+(function(){document.querySelectorAll('.pakketten,.los,.opl-grid,.stappen,.rev-grid,.team-grid').forEach(function(t){var k=[].slice.call(t.children),d=document.createElement('div');d.className='pk-dots';
 k.forEach(function(el,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Kaart '+(i+1));b.onclick=function(){t.scrollTo({left:el.offsetLeft-t.offsetLeft-16,behavior:'smooth'})};d.appendChild(b)});
 t.after(d);var bs=d.children;function upd(){var best=0,m=1e9,L=t.getBoundingClientRect().left;k.forEach(function(el,i){var x=Math.abs(el.getBoundingClientRect().left-L-16);if(x<m){m=x;best=i}});for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-current',i===best?'true':'false')}
 t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})})();
